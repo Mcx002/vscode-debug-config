@@ -1,0 +1,74 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "serve-grpc",
+      "type": "go",
+      "request": "launch",
+      "preLaunchTask": "build-grpc",
+      "mode": "exec",
+      "program": "${workspaceFolder}/bin/debug/core",
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "-env-prefix=CORE"
+      ]
+    },
+    {
+      "name": "serve-gateway",
+      "type": "go",
+      "request": "launch",
+      "preLaunchTask": "build-gateway",
+      "mode": "exec",
+      "program": "${workspaceFolder}/bin/debug/api-gateway",
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "-env-prefix=GATEWAY"
+      ]
+    },
+    {
+      "name": "serve-cms-grpc",
+      "type": "go",
+      "request": "launch",
+      "preLaunchTask": "build-cms-grpc",
+      "mode": "exec",
+      "program": "${workspaceFolder}/bin/debug/cms-core",
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "-env-prefix=CMS_CORE"
+      ]
+    },
+    {
+      "name": "serve-cms-gateway",
+      "type": "go",
+      "request": "launch",
+      "preLaunchTask": "build-cms-gateway",
+      "mode": "exec",
+      "program": "${workspaceFolder}/bin/debug/cms-gateway",
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "-env-prefix=CMS_GATEWAY"
+      ]
+    },
+    {
+      "name": "db-client-auth",
+      "type": "go",
+      "request": "launch",
+      "preLaunchTask": "build-grpc",
+      "mode": "exec",
+      "program": "${workspaceFolder}/bin/debug/core",
+      "args": [
+        "-create-client-auth=true",
+        "-env-prefix=CORE"
+      ],
+      "envFile": "${workspaceFolder}/.env",
+    },
+    {
+      "name": "Run current file",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${file}",
+      "envFile": "${workspaceFolder}/.env"
+    },
+  ]
+}
